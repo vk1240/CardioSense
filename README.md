@@ -1,2 +1,58 @@
-# CardioSense
-This project predicts Coronary Artery Disease (CAD) using machine learning models with BESO-based feature selection. It reduces high-dimensional and redundant data, improves model accuracy, and evaluates performance across multiple datasets, providing a reliable and non-invasive solution for early heart disease detection.
+# CardioSense: CAD Risk Prediction System
+
+CardioSense is a comprehensive machine learning solution for predicting Coronary Artery Disease (CAD) risk using clinical data.
+
+## Project Structure
+
+```text
+cardiosense/
+├── data/                       # Data storage
+│   ├── raw/                    # Original clinical datasets
+│   ├── processed/              # Preprocessed features and predictions
+│   └── external/               # Third-party data
+├── notebooks/                  # Documentation and Research
+│   ├── 01_eda.ipynb            # Exploratory Data Analysis
+│   ├── 02_feature_selection.ipynb # Feature Selection experiments
+│   ├── 03_model_comparison.ipynb  # Training and Evaluation
+│   └── 04_explainability.ipynb    # SHAP and Interpretability
+├── src/                        # Core Library
+│   ├── config/                 # Configuration files
+│   ├── data/                   # Data ingestion and preprocessing
+│   ├── features/               # Feature selection and engineering
+│   ├── models/                 # Model factory and selection
+│   ├── explainability/         # Model interpretability (SHAP)
+│   ├── pipeline/               # Production pipelines
+│   ├── utils/                  # Core utilities
+│   └── main.py                 # CLI entry point
+├── web/                        # Web Application
+│   ├── backend/                # Flask API
+│   └── frontend/               # React Dashboard
+├── experiments/                # Research tracking
+├── models/                     # Saved artifacts
+│   ├── trained_models/         # Serialized models
+│   └── model_metadata/         # Selection metrics
+├── reports/                    # Visualizations and reports
+├── requirements.txt            # Dependencies
+└── README.md                   # Documentation
+```
+
+## Quick Start
+
+### 1. Installation
+```powershell
+pip install -r requirements.txt
+```
+
+### 2. Run Dashboard
+To launch the medical diagnostic dashboard:
+```powershell
+.\run_dashboard.ps1
+```
+Alternatively, run directly via streamlit:
+```powershell
+.\.venv\Scripts\streamlit run streamlit_app/app.py
+```
+
+### 3. Run ML Pipelines (Optional)
+- **Train Models**: `python src/pipeline/training_pipeline.py`
+- **Verify/Predict**: `python src/pipeline/testing_pipeline.py`
